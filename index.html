@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATUR DUIT HARIAN — Pelan-Pelan Biar Nggak Pusing & Nggak Mual</title>
+  <title>ATUR DUIT HARIAN — Bagi Duit, Hitung Cicilan, & Nabung Pelan-Pelan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -340,7 +340,7 @@
       background: var(--bg-warm);
     }
 
-    /* Dynamic Item List (for Cicilan or Pengeluaran) */
+    /* Dynamic Item List */
     .sub-box {
       background: var(--bg-canvas);
       border: 1px solid var(--line);
@@ -693,42 +693,42 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow"><span class="dot"></span>Teman Pelan-Pelan Tiap Hari</div>
+      <div class="eyebrow"><span class="dot"></span>Alat Bantu Tiap Hari</div>
       <h1>ATUR DUIT HARIAN</h1>
-      <p>Urus duit pelan-pelan biar kepala nggak pusing dan perut nggak mual. Nggak pakai bahasa rumit—yang penting hari ini bisa napas dulu.</p>
+      <p>Biar gampang bagi duit, ngitung cicilan, sama nabung pelan-pelan. Nggak pakai bahasa rumit—yang penting jelas dan nggak bikin pusing.</p>
     </header>
 
     <!-- Langkah 1: Pilih Kondisi -->
     <section class="card">
       <div class="step-row">
         <span class="badge">Langkah 1 dari 3</span>
-        <span class="mini-note">Pilih 1 kondisi</span>
+        <span class="mini-note">Pilih 1 bagian</span>
       </div>
-      <h2>Lagi rewel di bagian mana hari ini?</h2>
-      <p class="helper">Nggak usah dipikirin semua sekaligus. Pegang satu dulu biar enteng.</p>
+      <h2>Mau ngatur bagian yang mana dulu?</h2>
+      <p class="helper">Pilih satu aja dulu supaya nggak numpuk di kepala.</p>
 
-      <div class="mode-list" role="group" aria-label="Pilih kondisi keuangan harian">
+      <div class="mode-list" role="group" aria-label="Pilih bagian yang ingin diatur">
         <button class="mode-btn active" data-mode="budget" onclick="setMode('budget')">
           <span class="mode-badge">1</span>
           <span class="mode-text">
-            <strong>Duit baru masuk, tapi cepat banget abis</strong>
-            <span>Biar jelas mana buat makan/wajib, mana buat jajan, dan mana buat jaga-jaga.</span>
+            <strong>Duit baru masuk, tapi cepet banget abis</strong>
+            <span>Bagi duit buat makan, tagihan wajib, jajan, dan simpanan biar nggak keburu abis.</span>
           </span>
         </button>
 
         <button class="mode-btn" data-mode="cicilan" onclick="setMode('cicilan')">
           <span class="mode-badge">2</span>
           <span class="mode-text">
-            <strong>Cicilan bikin dada sesak pas liat tanggal</strong>
-            <span>Catat satu per satu biar kelihatan mana yang diberesin duluan dan berapa sisa duit hidupmu.</span>
+            <strong>Cicilan banyak dan bikin kepala penuh</strong>
+            <span>Tulis semua cicilan satu per satu biar kelihatan totalnya dan sisa duit buat hidup.</span>
           </span>
         </button>
 
         <button class="mode-btn" data-mode="nabung" onclick="setMode('nabung')">
           <span class="mode-badge">3</span>
           <span class="mode-text">
-            <strong>Niat nabung selalu gagal di tengah jalan</strong>
-            <span>Cari angka kecil yang ramah banget buat diulang pelan-pelan.</span>
+            <strong>Susah nabung dan sering gagal di tengah jalan</strong>
+            <span>Hitung nabung angka kecil tiap minggu yang gampang diulang terus.</span>
           </span>
         </button>
       </div>
@@ -740,15 +740,15 @@
         <span class="badge">Langkah 2 dari 3</span>
         <span class="mini-note num" id="progressLabel">0/3 langkah beres</span>
       </div>
-      <h2 id="calcTitle">Ukur peganganmu pelan-pelan</h2>
-      <p class="helper" id="calcHelper">Tulis angka kira-kira saja. Nggak harus pas sampai receh.</p>
+      <h2 id="calcTitle">Bagi duit biar nggak keburu abis</h2>
+      <p class="helper" id="calcHelper">Tulis angka kira-kira aja. Nggak harus pas sampai receh.</p>
 
       <div id="inputArea"></div>
 
       <div class="result-panel">
         <div class="result-head">
-          <h3 id="resultHeading">Pegangan Santai Hari Ini</h3>
-          <span class="status-pill num" id="statusPill">Siap dihitung</span>
+          <h3 id="resultHeading">Hasil Pembagian Duit</h3>
+          <span class="status-pill num" id="statusPill">Isi angka dulu</span>
         </div>
         <div id="resultBody"></div>
         <div class="gentle-box" id="gentleNote"></div>
@@ -761,8 +761,8 @@
         <span class="badge">Langkah 3 dari 3</span>
         <span class="mini-note">Tersimpan otomatis</span>
       </div>
-      <h2>Langkah kecil biar pikiran tenang</h2>
-      <p class="helper">Centang satu per satu aja. Sedikit-sedikit yang penting jalan terus.</p>
+      <h2>3 langkah gampang hari ini</h2>
+      <p class="helper">Centang kalau sudah dilakukan. Sedikit-sedikit yang penting jalan.</p>
 
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progressFill"></div>
@@ -772,14 +772,14 @@
 
       <div style="margin-top: 16px;">
         <label for="personalNote" style="display:block; font-size:0.86rem; font-weight:700; margin-bottom:6px;">
-          Catatan kecil buat diri sendiri
+          Catatan buat diri sendiri
         </label>
-        <textarea id="personalNote" placeholder="Contoh: minggu ini nahan beli snack online dulu, fokus bekal & air putih..." oninput="saveNote()"></textarea>
+        <textarea id="personalNote" placeholder="Contoh: minggu ini nahan beli jajan online dulu, fokus makan di rumah..." oninput="saveNote()"></textarea>
       </div>
 
       <div class="btn-row">
-        <button class="btn-primary" onclick="copySummary()">Salin Ringkasan Biar Nggak Lupa</button>
-        <button class="btn-ghost" onclick="resetCurrentMode()">Reset Mode Ini</button>
+        <button class="btn-primary" onclick="copySummary()">Salin Ringkasan Ini</button>
+        <button class="btn-ghost" onclick="resetCurrentMode()">Hapus & Ulangi</button>
       </div>
       <div class="toast" id="toastMsg" aria-live="polite"></div>
     </section>
@@ -793,34 +793,34 @@
   <script>
     const modes = {
       budget: {
-        title: "Bagi pegangan biar nggak keburu abis",
-        helper: "Kalau ada tagihan tetap yang udah pasti keluar, tulis juga biar hitungannya jujur.",
-        heading: "Pecahan Pegangan Setelah Tagihan",
-        gentle: "Nggak usah nyiksa diri sampai nggak boleh jajan sama sekali. Kalau terlalu ketat, biasanya malah gampang jebol di tengah jalan.",
+        title: "Bagi duit biar nggak keburu abis",
+        helper: "Tulis duit yang ada dan tagihan wajibnya, nanti langsung dibagi otomatis.",
+        heading: "Hasil Pembagian Duit",
+        gentle: "Jangan dilarang jajan sama sekali. Kasih jatah jajan yang jelas supaya nggak kepengen jajan diam-diam di tengah bulan.",
         checklist: [
-          "Pisahkan dulu duit buat makan & kebutuhan pokok biar perut aman.",
-          "Kasih batas jajan kecil yang jelas biar hati tetap senang tanpa rasa bersalah.",
-          "Malam nanti cek 1 pengeluaran kecil yang sebenarnya bisa ditunda besok."
+          "Pisahkan dulu duit buat makan dan tagihan wajib biar kebutuhan pokok aman.",
+          "Sisihkan jatah jajan secukupnya biar tetap senang tanpa kebablasan.",
+          "Malam nanti cek 1 belanjaan kecil hari ini yang sebenarnya bisa ditunda."
         ],
         renderInputs(state) {
           return `
             <div class="preset-row">
-              <button type="button" class="preset-chip" onclick="applyPreset('budget', 2500000, 750000)">Contoh: Pegangan 2,5 jt</button>
-              <button type="button" class="preset-chip" onclick="applyPreset('budget', 4000000, 1200000)">Contoh: Pegangan 4 jt</button>
-              <button type="button" class="preset-chip" onclick="applyPreset('budget', 6000000, 1800000)">Contoh: Pegangan 6 jt</button>
+              <button type="button" class="preset-chip" onclick="applyPreset('budget', 2500000, 750000)">Contoh: Duit 2,5 jt</button>
+              <button type="button" class="preset-chip" onclick="applyPreset('budget', 4000000, 1200000)">Contoh: Duit 4 jt</button>
+              <button type="button" class="preset-chip" onclick="applyPreset('budget', 6000000, 1800000)">Contoh: Duit 6 jt</button>
             </div>
             <div class="grid-2">
               <div class="field">
-                <label for="inMain">Duit masuk / pegangan</label>
-                <span class="field-sub">Gaji, hasil kerja, atau uang saku</span>
+                <label for="inMain">Duit yang ada sekarang</label>
+                <span class="field-sub">Gaji, hasil kerja, atau uang belanja</span>
                 <div class="input-wrap">
                   <span class="prefix">Rp</span>
                   <input type="number" id="inMain" class="num" min="0" step="1000" placeholder="3000000" value="${state.main || ""}" oninput="updateCalc()" />
                 </div>
               </div>
               <div class="field">
-                <label for="inFixed">Tagihan tetap pasti</label>
-                <span class="field-sub">Kos, listrik, air, kuota wajib</span>
+                <label for="inFixed">Tagihan wajib yang pasti keluar</label>
+                <span class="field-sub">Kos, listrik, air, kuota internet</span>
                 <div class="input-wrap">
                   <span class="prefix">Rp</span>
                   <input type="number" id="inFixed" class="num" min="0" step="1000" placeholder="800000" value="${state.fixed || ""}" oninput="updateCalc()" />
@@ -836,56 +836,56 @@
             return {
               pillText: "Isi angka dulu",
               warn: false,
-              empty: "Masukkan dulu duit peganganmu di atas (atau klik tombol contoh di atas). Pelan-pelan aja, nanti langsung kelihatan pembagian yang nggak bikin sesak."
+              empty: "Isi dulu duit yang ada sekarang di kotak atas (atau klik tombol contoh). Nanti langsung muncul pembagiannya."
             };
           }
           const free = Math.max(0, main - fixed);
           const overFixed = fixed > main;
           return {
-            pillText: overFixed ? "Tagihan lebih besar" : "Sisa bebas: " + fmt(free),
+            pillText: overFixed ? "Tagihan lebih besar" : "Sisa duit: " + fmt(free),
             warn: overFixed,
             rows: [
               {
-                label: "Tagihan tetap yang diamankan",
-                desc: "Supaya kewajiban utama nggak numpuk",
+                label: "Tagihan wajib yang diamankan",
+                desc: "Duit ini langsung disisihkan biar tagihan aman",
                 val: fmt(fixed),
                 hi: false
               },
               {
-                label: "Makan & kebutuhan harian (60% sisa)",
-                desc: "Kira-kira " + fmt((free * 0.6) / 30) + " / hari (30 hari)",
+                label: "Buat makan & kebutuhan harian (60% sisa)",
+                desc: "Kira-kira " + fmt((free * 0.6) / 30) + " per hari (untuk 30 hari)",
                 val: fmt(free * 0.6),
                 hi: true
               },
               {
-                label: "Jajan & napas santai (25% sisa)",
-                desc: "Buat jaga mood biar nggak stres",
+                label: "Buat jajan & keperluan mendadak (25% sisa)",
+                desc: "Biar tetap bisa jajan sesuai batas",
                 val: fmt(free * 0.25),
                 hi: false
               },
               {
-                label: "Simpanan kecil jaga-jaga (15% sisa)",
-                desc: "Walau dikit, tetap dibiasain nyisih",
+                label: "Buat tabungan jaga-jaga (15% sisa)",
+                desc: "Walau sedikit, tetap disimpan",
                 val: fmt(free * 0.15),
                 hi: false
               }
             ],
             extraNote: overFixed
-              ? "Perhatian lembut: tagihan tetapnya lebih besar dari duit masuk saat ini. Coba cek mana yang bisa ditawar, dicicil, atau minta tenggat dulu tanpa panik."
+              ? "Catatan: tagihan wajibnya lebih besar dari duit yang ada. Coba cek tagihan mana yang bisa dicicil atau diundur dulu."
               : ""
           };
         }
       },
 
       cicilan: {
-        title: "Cek napas cicilan biar nggak sesak",
-        helper: "Masukkan total duit masuk dan daftar cicilanmu satu per satu biar kepala nggak penuh.",
-        heading: "Kabar Napas Bulananmu",
-        gentle: "Kalau cicilan lagi kerasa berat, jangan ditambah tanggungan baru dulu ya. Fokus jaga napas tiap bulan.",
+        title: "Hitung total cicilan dan sisa duit hidup",
+        helper: "Tulis duit masuk bulan ini dan daftar cicilan satu per satu biar kelihatan jelas.",
+        heading: "Hasil Hitungan Cicilan",
+        gentle: "Kalau cicilan sudah terasa berat, jangan tambah cicilan atau paylater baru dulu supaya sisa duit buat makan tetap aman.",
         checklist: [
-          "Kumpulkan semua info cicilan di satu tempat biar nggak muter-muter di kepala.",
-          "Dahulukan bayar tepat waktu yang paling bikin denda atau bikin kepikiran terus.",
-          "Tahan dulu tombol cicilan/paylater baru sampai napas bulanan beneran longgar."
+          "Tulis semua cicilan di satu catatan supaya nggak lupa tanggal bayarnya.",
+          "Bayar duluan cicilan yang paling besar dendanya kalau telat.",
+          "Jangan ambil cicilan atau paylater baru dulu sampai cicilan lama berkurang."
         ],
         renderInputs(state) {
           const list = Array.isArray(state.items) ? state.items : [];
@@ -903,12 +903,12 @@
                 `
                 )
                 .join("")
-            : `<div style="font-size:0.8rem; color:var(--ink-muted);">Belum ada rincian cicilan. Boleh tambah di atas atau isi totalnya langsung.</div>`;
+            : `<div style="font-size:0.8rem; color:var(--ink-muted);">Belum ada cicilan yang ditulis. Silakan tambah di kotak atas.</div>`;
 
           return `
             <div class="field" style="margin-bottom:14px;">
               <label for="inMain">Total duit masuk bulan ini</label>
-              <span class="field-sub">Gabungan penghasilan yang diterima bulan ini</span>
+              <span class="field-sub">Semua penghasilan yang diterima dalam sebulan</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
                 <input type="number" id="inMain" class="num" min="0" step="1000" placeholder="4500000" value="${state.main || ""}" oninput="updateCalc()" />
@@ -916,8 +916,8 @@
             </div>
 
             <div class="sub-box">
-              <div class="sub-box-title">Daftar Cicilan Kamu (Otomatis Dijumlah)</div>
-              <div class="sub-box-desc">Tulis satu per satu biar keluar dari kepala. Otomatis diurutkan dari yang paling besar.</div>
+              <div class="sub-box-title">Daftar Cicilan Kamu</div>
+              <div class="sub-box-desc">Tulis nama cicilan dan bayaran per bulannya, lalu klik Tambah.</div>
               <div class="add-row">
                 <input type="text" id="newItemName" placeholder="Nama (misal: Motor / KPR / Paylater)" />
                 <div class="input-wrap">
@@ -939,7 +939,7 @@
             return {
               pillText: "Isi duit masuk dulu",
               warn: false,
-              empty: "Tulis dulu total duit masuk bulan ini, lalu tambahkan daftar cicilanmu di kotak atas. Nggak usah takut, ini cuma buat bantu lihat posisi biar lebih tenang."
+              empty: "Isi dulu total duit masuk bulan ini, lalu tambahkan daftar cicilanmu di atas."
             };
           }
 
@@ -951,19 +951,19 @@
           const rows = [
             {
               label: "Total semua cicilan bulan ini",
-              desc: ratio + "% dari duit masuk (patokan nyaman biasanya <= 30–35%)",
+              desc: ratio + "% dari duit masuk (batas amannya maksimal 30–35%)",
               val: fmt(totalInstall),
               hi: false
             },
             {
-              label: "Sisa duit buat hidup & makan",
-              desc: left >= 0 ? "Kira-kira " + fmt(Math.max(0, left) / 30) + " / hari" : "Kurang dari kebutuhan cicilan",
+              label: "Sisa duit buat makan & hidup",
+              desc: left >= 0 ? "Kira-kira " + fmt(Math.max(0, left) / 30) + " per hari" : "Duit masuk kurang untuk bayar cicilan",
               val: fmt(left),
               hi: true
             },
             {
-              label: "Batas aman cicilan (30% pemasukan)",
-              desc: "Angka patokan biar napas bulanan tetap lega",
+              label: "Batas aman cicilan (30% duit masuk)",
+              desc: "Patokan supaya duit bulanan tidak habis buat cicilan",
               val: fmt(main * 0.3),
               hi: false
             }
@@ -971,33 +971,33 @@
 
           if (biggest) {
             rows.push({
-              label: "Yang paling menyedot napas",
-              desc: biggest.name + " (prioritas untuk dijaga & diberesin)",
+              label: "Cicilan yang paling besar",
+              desc: biggest.name + " (ini yang paling dulu dijaga pembayarannya)",
               val: fmt(biggest.amount),
               hi: false
             });
           }
 
           return {
-            pillText: "Porsi cicilan: " + ratio + "%",
+            pillText: "Cicilan: " + ratio + "% dari gaji",
             warn: tight,
             rows,
             extraNote: tight
-              ? "Porsi cicilannya udah lewat dari 35%. Pelan-pelan rem dulu cicilan baru dan fokus amankan sisa " + fmt(Math.max(0, left)) + " buat makan & kebutuhan pokok."
-              : "Porsi cicilannya masih terukur. Tetap jaga ritme biar nggak ketambahan beban baru."
+              ? "Perhatian: cicilan sudah lewat 35% dari duit masuk. Jangan tambah cicilan baru dulu dan utamakan sisa " + fmt(Math.max(0, left)) + " buat makan & kebutuhan pokok."
+              : "Cicilan masih di batas wajar. Jaga supaya tidak nambah cicilan baru lagi."
           };
         }
       },
 
       nabung: {
-        title: "Cari cara nabung yang nggak bikin kapok",
-        helper: "Mulai dari angka kecil yang gampang diulang. Yang penting jalan, bukan langsung gede.",
-        heading: "Estimasi Nabung Pelan-Pelan",
-        gentle: "Nabung Rp10.000 tapi jalan terus jauh lebih berarti daripada niat nabung gede tapi berhenti di minggu kedua.",
+        title: "Hitung nabung pelan-pelan tiap minggu",
+        helper: "Pilih angka kecil yang sanggup disisihkan tiap minggu supaya tidak berhenti di tengah jalan.",
+        heading: "Perkiraan Hasil Tabungan",
+        gentle: "Nabung Rp10.000 atau Rp25.000 tapi rutin tiap minggu jauh lebih bagus daripada niat nabung besar tapi batal.",
         checklist: [
-          "Sisihkan duit tabungan pas awal nerima duit, bukan nunggu sisa di akhir.",
-          "Taruh di tempat yang nggak gampang kepake buat jajan impulsif.",
-          "Puji diri sendiri kalau berhasil konsisten beberapa hari walau nominalnya kecil."
+          "Sisihkan duit tabungan pas baru terima duit, jangan nunggu sisa akhir bulan.",
+          "Simpan di rekening atau dompet terpisah biar nggak kepake jajan.",
+          "Tetap lanjut walau minggu ini cuma bisa nabung angka kecil."
         ],
         renderInputs(state) {
           return `
@@ -1008,16 +1008,16 @@
             </div>
             <div class="grid-2">
               <div class="field">
-                <label for="inSaveWeek">Nabung santai per minggu</label>
-                <span class="field-sub">Pilih angka yang beneran sanggup</span>
+                <label for="inSaveWeek">Nabung per minggu</label>
+                <span class="field-sub">Angka yang sanggup disisihkan</span>
                 <div class="input-wrap">
                   <span class="prefix">Rp</span>
                   <input type="number" id="inSaveWeek" class="num" min="0" step="1000" placeholder="50000" value="${state.saveWeek || ""}" oninput="updateCalc()" />
                 </div>
               </div>
               <div class="field">
-                <label for="inGoal">Target pegangan (opsional)</label>
-                <span class="field-sub">Misal dana darurat atau keperluan</span>
+                <label for="inGoal">Target tabungan (boleh kosong)</label>
+                <span class="field-sub">Misal buat dana darurat atau keperluan</span>
                 <div class="input-wrap">
                   <span class="prefix">Rp</span>
                   <input type="number" id="inGoal" class="num" min="0" step="1000" placeholder="600000" value="${state.goal || ""}" oninput="updateCalc()" />
@@ -1033,7 +1033,7 @@
             return {
               pillText: "Isi angka dulu",
               warn: false,
-              empty: "Ketik nominal yang menurutmu enteng buat disisihkan tiap minggu (atau klik tombol contoh di atas)."
+              empty: "Isi nominal nabung per minggu di kotak atas (atau klik salah satu tombol contoh)."
             };
           }
           const month1 = weekly * 4;
@@ -1041,20 +1041,20 @@
           const perDay = weekly / 7;
           const rows = [
             {
-              label: "Setara nabung per hari",
-              desc: "Kalau dipecah harian biar makin terasa ringan",
+              label: "Kalau dihitung per hari",
+              desc: "Supaya terasa ringan kalau disisihkan harian",
               val: fmt(perDay),
               hi: false
             },
             {
-              label: "Terkumpul kira-kira 1 bulan (4 minggu)",
-              desc: "Hasil konsisten 4 putaran mingguan",
+              label: "Terkumpul dalam 1 bulan (4 minggu)",
+              desc: "Hasil nabung rutin selama 4 minggu",
               val: fmt(month1),
               hi: true
             },
             {
-              label: "Terkumpul kira-kira 3 bulan (12 minggu)",
-              desc: "Pelan-pelan mulai kelihatan wujudnya",
+              label: "Terkumpul dalam 3 bulan (12 minggu)",
+              desc: "Hasil nabung rutin selama 3 bulan",
               val: fmt(month3),
               hi: false
             }
@@ -1062,8 +1062,8 @@
           if (goal > 0) {
             const weeksNeeded = Math.ceil(goal / weekly);
             rows.push({
-              label: "Perkiraan waktu capai target",
-              desc: "Untuk target " + fmt(goal) + " di nominal mingguan ini",
+              label: "Waktu yang dibutuhkan sampai target",
+              desc: "Untuk mencapai target " + fmt(goal),
               val: weeksNeeded + " minggu",
               hi: true
             });
@@ -1072,13 +1072,13 @@
             pillText: fmt(weekly) + " / minggu",
             warn: false,
             rows,
-            extraNote: "Kalau suatu minggu lagi seret banget, boleh turunin dulu angkanya daripada berhenti total."
+            extraNote: "Kalau ada minggu yang lagi berat, kurangi dulu nominalnya daripada berhenti nabung sama sekali."
           };
         }
       }
     };
 
-    const STORAGE_KEY = "atur_duit_harian_2026_v2";
+    const STORAGE_KEY = "atur_duit_harian_2026_v3";
 
     function defaultState() {
       return {
@@ -1168,7 +1168,7 @@
       const name = (nameEl ? nameEl.value : "").trim() || "Cicilan";
       const amount = Math.max(0, Number(valEl ? valEl.value : 0) || 0);
       if (amount <= 0) {
-        showToast("Isi dulu nominal cicilannya ya.");
+        showToast("Isi dulu jumlah cicilan per bulannya.");
         return;
       }
       const d = currentData();
@@ -1231,7 +1231,7 @@
         note: ""
       };
       saveState();
-      showToast("Data di mode ini sudah dibersihkan.");
+      showToast("Data sudah dihapus.");
       renderAll();
     }
 
@@ -1327,7 +1327,7 @@
 
       const lines = [
         "ATUR DUIT HARIAN (@dongkrakdigital)",
-        "Fokus: " + m.title,
+        "Bagian: " + m.title,
         "Status: " + out.pillText
       ];
 
@@ -1347,7 +1347,7 @@
 
       const doneSteps = m.checklist.filter((_, idx) => d.checks[idx]);
       if (doneSteps.length > 0) {
-        lines.push("--- Langkah yang sudah jalan ---");
+        lines.push("--- Langkah yang sudah beres ---");
         doneSteps.forEach((s) => lines.push(`✓ ${s}`));
       }
 
@@ -1361,7 +1361,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
           .writeText(text)
-          .then(() => showToast("Ringkasan berhasil disalin. Bisa langsung ditempel di catatan atau chat."))
+          .then(() => showToast("Ringkasan sudah disalin. Tinggal tempel di catatan atau WhatsApp."))
           .catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
@@ -1377,9 +1377,9 @@
       ta.select();
       try {
         document.execCommand("copy");
-        showToast("Ringkasan berhasil disalin.");
+        showToast("Ringkasan sudah disalin.");
       } catch (_) {
-        showToast("Gagal menyalin otomatis. Coba salin manual dari catatan.");
+        showToast("Gagal menyalin otomatis. Coba salin manual.");
       }
       document.body.removeChild(ta);
     }
