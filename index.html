@@ -3,450 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Napas Uang — Pelan-Pelan Atur Duit Tanpa Pusing</title>
+  <title>ATUR DUIT HARIAN — Pelan-Pelan Biar Nggak Pusing & Nggak Mual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --text: #2f3632;
-      --muted: #66706a;
-      --accent: #3d7a63;
-      --accent-soft: #e8f3ee;
-      --warm: #f6efe4;
-      --border: #e5e0d8;
-      --radius: 16px;
+      --bg-canvas: #faf6f0;
+      --bg-surface: #ffffff;
+      --bg-warm: #fff4e8;
+      --bg-soft: #fdf0e4;
+      --ink-main: #27221f;
+      --ink-soft: #685e57;
+      --ink-muted: #91857d;
+      --brand: #e5672c;
+      --brand-deep: #c45019;
+      --brand-glow: rgba(229, 103, 44, 0.14);
+      --sun: #f39c2b;
+      --leaf-soft: #eef7f1;
+      --leaf-ink: #256d47;
+      --alert-soft: #fff0eb;
+      --alert-ink: #b83b1e;
+      --line: #eadfd4;
+      --line-strong: #dccab8;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 28px -12px rgba(82, 46, 20, 0.12), 0 2px 6px rgba(82, 46, 20, 0.04);
+      --shadow-soft: 0 4px 14px -4px rgba(229, 103, 44, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #fff2e3 0%, var(--bg-canvas) 48%, #f7f1e8 100%);
+      color: var(--ink-main);
       line-height: 1.65;
-      padding: 20px 16px 48px;
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 540px;
+    .wrap {
+      max-width: 580px;
       margin: 0 auto;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding: 20px 16px;
-      background: var(--warm);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
+    .num {
+      font-variant-numeric: tabular-nums;
     }
 
-    header h1 {
-      font-size: 1.5rem;
-      color: var(--accent);
-      margin-bottom: 6px;
+    /* Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #fff6ec 0%, #ffe6ce 62%, #ffdcb9 100%);
+      border: 1px solid #f4cfa9;
+      border-radius: var(--radius-xl);
+      padding: 26px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
 
-    header p {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    }
-
-    .step-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      background: radial-gradient(circle, rgba(243, 156, 43, 0.24) 0%, transparent 70%);
+      top: -45px;
+      right: -40px;
+      pointer-events: none;
     }
 
-    h2 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .helper {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .situation-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .sit-btn {
-      text-align: left;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sit-btn strong {
-      display: block;
-      font-size: 0.98rem;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .sit-btn span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .sit-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .input-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    input[type="number"] {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    input[type="number"]:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #fff;
-    }
-
-    .result-box {
-      background: var(--accent-soft);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 12px;
-    }
-
-    .result-box h3 {
-      font-size: 1rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .pill-row {
-      display: grid;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .pill {
-      background: #ffffff;
-      padding: 10px 12px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      font-size: 0.92rem;
+      gap: 7px;
+      background: var(--bg-surface);
+      color: var(--brand-deep);
+      border: 1px solid #f0cbb0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
-    .pill span {
-      color: var(--muted);
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
     }
 
-    .pill strong {
-      color: var(--text);
+    .hero h1 {
+      font-size: clamp(1.45rem, 4.5vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink-main);
+      margin-bottom: 8px;
     }
 
-    .checklist {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .checklist li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--bg);
-      padding: 12px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .checklist input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .checklist label {
-      margin: 0;
-      font-weight: 500;
+    .hero p {
       font-size: 0.94rem;
-      cursor: pointer;
+      color: var(--ink-soft);
+      max-width: 48ch;
     }
 
-    .done-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .reset-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 10px;
-      background: transparent;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 20px;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Napas Uang</h1>
-      <p>Tarik napas dulu. Nggak usah pakai istilah bikin pusing—kita beresin pelan-pelan dari hari ini.</p>
-    </header>
-
-    <!-- Langkah 1 -->
-    <section class="card">
-      <span class="step-badge">Langkah 1</span>
-      <h2>Lagi capek mikirin bagian yang mana?</h2>
-      <p class="helper">Pilih satu dulu yang paling kerasa hari ini.</p>
-
-      <div class="situation-grid">
-        <button class="sit-btn active" data-mode="budget" onclick="setMode('budget')">
-          <strong>1. Uang baru masuk, tapi cepet abis</strong>
-          <span>Biar ada pegangan harian dan nggak nyesel di akhir bulan.</span>
-        </button>
-
-        <button class="sit-btn" data-mode="cicilan" onclick="setMode('cicilan')">
-          <strong>2. Cicilan bikin dada sesak</strong>
-          <span>Biar tahu mana yang diberesin dulu tanpa panik.</span>
-        </button>
-
-        <button class="sit-btn" data-mode="nabung" onclick="setMode('nabung')">
-          <strong>3. Niat nabung selalu gagal di tengah jalan</strong>
-          <span>Cari angka kecil yang beneran sanggup diulang.</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Langkah 2 -->
-    <section class="card">
-      <span class="step-badge">Langkah 2</span>
-      <h2 id="inputTitle">Berapa uang peganganmu bulan/minggu ini?</h2>
-      <p class="helper" id="inputHelper">Tulis angka perkiraan saja, nggak harus persis sampai receh.</p>
-
-      <div class="input-group">
-        <label for="moneyInput">Nominal (Rp)</label>
-        <input type="number" id="moneyInput" placeholder="Contoh: 3000000" oninput="calculate()" />
-      </div>
-
-      <div class="result-box" id="resultBox">
-        <h3 id="resultHeading">Pembagian Santai Biar Bisa Bernapas</h3>
-        <p id="resultIntro" style="font-size: 0.9rem; margin-bottom: 8px;">
-          Isi angka di atas pelan-pelan, nanti langsung muncul pembagian yang ramah buat dijalanin.
-        </p>
-        <div class="pill-row" id="pillContainer"></div>
-        <p id="resultTip" style="font-size: 0.88rem; color: var(--muted);"></p>
-      </div>
-    </section>
-
-    <!-- Langkah 3 -->
-    <section class="card">
-      <span class="step-badge">Langkah 3</span>
-      <h2>3 Hal Kecil Hari Ini (Biar Kepala Ringan)</h2>
-      <p class="helper">Centang kalau sudah dilakukan. Tersimpan otomatis di HP kamu.</p>
-
-      <ul class="checklist" id="checklistContainer"></ul>
-
-      <button class="reset-btn" onclick="resetChecklist()">Ulangi centangan untuk hari baru</button>
-    </section>
-
-    <footer>
-      Pelan-pelan asal jalan terus. Kamu nggak harus sempurna hari ini.
-    </footer>
-  </div>
-
-  <script>
-    const contentData = {
-      budget: {
-        inputTitle: "Berapa uang peganganmu periode ini?",
-        inputHelper: "Masukkan gaji atau uang belanja yang ada di tangan sekarang.",
-        heading: "Pembagian Santai Biar Nggak Kebablasan",
-        tip: "Kuncinya bukan pelit sama diri sendiri, tapi kasih batas jelas sejak hari pertama.",
-        checklist: [
-          "Pisahkan uang kebutuhan wajib (makan, tagihan, transport) di tempat terpisah.",
-          "Sisihkan 'uang jajan bebas' biar tetap waras tanpa rasa bersalah.",
-          "Sebelum tidur, ingat-ingat 1 pengeluaran hari ini yang sebenarnya bisa ditahan."
-        ]
-      },
-      cicilan: {
-        inputTitle: "Berapa total uang masukmu bulan ini?",
-        inputHelper: "Kita cek batas aman biar napas bulanan nggak ketarik habis.",
-        heading: "Batas Aman Napas Cicilan",
-        tip: "Kalau cicilanmu sekarang lewat dari batas aman di atas, stop nambah cicilan baru dulu ya.",
-        checklist: [
-          "Tulis semua cicilan di satu tempat (jangan disimpan di kepala, bikin pusing).",
-          "Urutkan dari yang tanggal jatuhnya paling dekat atau paling bikin kepikiran.",
-          "Tahan diri dari tombol 'beli sekarang bayar nanti' selama 7 hari ke depan."
-        ]
-      },
-      nabung: {
-        inputTitle: "Berapa uang sisa rata-rata per minggu?",
-        inputHelper: "Kalau belum ada sisa, tulis perkiraan uang harianmu saja.",
-        heading: "Target Nabung Versi Manusiawi",
-        tip: "Nabung Rp10.000 tapi jalan terus jauh lebih menang daripada niat Rp500.000 tapi batal.",
-        checklist: [
-          "Sisihkan nominal kecil di awal (begitu uang masuk), bukan nunggu sisa.",
-          "Simpan di tempat yang agak malas dibuka buat jajan.",
-          "Rayakan kalau berhasil konsisten 3 hari berturut-turut, sekecil apa pun angkanya."
-        ]
-      }
-    };
-
-    let currentMode = localStorage.getItem("napas_mode") || "budget";
-
-    function formatRupiah(num) {
-      return "Rp " + Math.round(num).toLocaleString("id-ID");
-    }
-
-    function setMode(mode) {
-      currentMode = mode;
-      localStorage.setItem("napas_mode", mode);
-
-      document.querySelectorAll(".sit-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
-      });
-
-      const data = contentData[mode];
-      document.getElementById("inputTitle").textContent = data.inputTitle;
-      document.getElementById("inputHelper").textContent = data.inputHelper;
-      document.getElementById("resultHeading").textContent = data.heading;
-      document.getElementById("resultTip").textContent = data.tip;
-
-      renderChecklist();
-      calculate();
-    }
-
-    function calculate() {
-      const val = parseFloat(document.getElementById("moneyInput").value);
-      localStorage.setItem("napas_amount", isNaN(val) ? "" : val);
-
-      const container = document.getElementById("pillContainer");
-      const intro = document.getElementById("resultIntro");
-      container.innerHTML = "";
-
-      if (isNaN(val) || val <= 0) {
-        intro.style.display = "block";
-        return;
-      }
-
-      intro.style.display = "none";
-
-      let items = [];
-      if (currentMode === "budget") {
-        items = [
-          { label: "Kebutuhan Wajib (60%)", amount: val * 0.6 },
-          { label: "Ruang Napas / Jajan (25%)", amount: val * 0.25 },
-          { label: "Tabungan / Jaga-jaga (15%)", amount: val * 0.15 }
-        ];
-      } else if (currentMode === "cicilan") {
-        items = [
-          { label: "Batas Maksimal Cicilan (30%)", amount: val * 0.3 },
-          { label: "Sisa Aman Buat Hidup (70%)", amount: val * 0.7 }
-        ];
-      } else {
-        const weeklySave = Math.max(10000, val * 0.15);
-        items = [
-          { label: "Nabung Santai per Minggu", amount: weeklySave },
-          { label: "Kira-kira Terkumpul 1 Bulan", amount: weeklySave * 4 },
-          { label: "Versi Super Ringan (per Hari)", amount: weeklySave / 7 }
-        ];
-      }
-
-      items.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "pill";
-        div.innerHTML = `<span>${item.label}</span><strong>${formatRupiah(item.amount)}</strong>`;
-        container.appendChild(div);
-      });
-    }
-
-    function renderChecklist() {
-      const listEl = document.getElementById("checklistContainer");
-      listEl.innerHTML = "";
-      const savedChecks = JSON.parse(localStorage.getItem("napas_checks_" + currentMode) || "[false,false,false]");
-
-      contentData[currentMode].checklist.forEach((text, index) => {
-        const li = document.createElement("li");
-        const isChecked = savedChecks[index] || false;
-
-        li.innerHTML = `
-          <input type="checkbox" id="chk_${index}" ${isChecked ? "checked" : ""} />
-          <label for="chk_${index}" class="${isChecked ? "done-text" : ""}">${text}</label>
-        `;
-
-        li.querySelector("input").addEventListener("change", (e) => {
-          savedChecks[index] = e.target.checked;
-          localStorage.setItem("napas_checks_" + currentMode, JSON.stringify(savedChecks));
-          renderChecklist();
-        });
-
-        listEl.appendChild(li);
-      });
-    }
-
-    function resetChecklist() {
-      localStorage.setItem("napas_checks_" + currentMode, JSON.stringify([false, false, false]));
-      renderChecklist();
-    }
-
-    // Init
-    const savedAmount = localStorage.getItem("napas_amount");
-    if (savedAmount) {
-      document.getElementById("moneyInput").value = savedAmount;
-    }
-    setMode(currentMode);
-  </script>
-</body>
-</html>
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px;
+      margin-
