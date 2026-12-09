@@ -9,28 +9,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #faf6f0;
+      --bg-canvas: #f4f7f5;
       --bg-surface: #ffffff;
-      --bg-warm: #fff5ea;
-      --bg-soft: #fdf0e2;
-      --ink-main: #27221f;
-      --ink-soft: #685e57;
-      --ink-muted: #92867e;
-      --brand: #e5672c;
-      --brand-deep: #c45019;
-      --brand-glow: rgba(229, 103, 44, 0.14);
-      --sun: #f39c2b;
-      --leaf-soft: #edf7f0;
-      --leaf-ink: #246c46;
-      --alert-soft: #fff0eb;
-      --alert-ink: #b83b1e;
-      --line: #eadfd4;
-      --line-strong: #dccab8;
+      --bg-warm: #edf6f1;
+      --bg-soft: #e2f1e8;
+      --ink-main: #18261f;
+      --ink-soft: #4e6358;
+      --ink-muted: #7a8f84;
+      --brand: #15803d;
+      --brand-deep: #115e2e;
+      --brand-glow: rgba(21, 128, 61, 0.15);
+      --sun: #059669;
+      --leaf-soft: #e6f5ec;
+      --leaf-ink: #115e2e;
+      --alert-soft: #fef2f2;
+      --alert-ink: #b91c1c;
+      --line: #d8e5dd;
+      --line-strong: #bfd4c7;
       --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --shadow-card: 0 10px 28px -12px rgba(82, 46, 20, 0.12), 0 2px 6px rgba(82, 46, 20, 0.04);
-      --shadow-soft: 0 4px 14px -4px rgba(229, 103, 44, 0.12);
+      --shadow-card: 0 10px 28px -12px rgba(17, 62, 35, 0.12), 0 2px 6px rgba(17, 62, 35, 0.04);
+      --shadow-soft: 0 4px 14px -4px rgba(21, 128, 61, 0.16);
     }
 
     * {
@@ -41,7 +41,7 @@
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #fff2e3 0%, var(--bg-canvas) 48%, #f7f1e8 100%);
+      background: radial-gradient(circle at top right, #e3f3e9 0%, var(--bg-canvas) 48%, #eef4f0 100%);
       color: var(--ink-main);
       line-height: 1.65;
       min-height: 100vh;
@@ -61,24 +61,25 @@
     /* Header */
     .hero {
       position: relative;
-      background: linear-gradient(145deg, #fff7ee 0%, #ffe7d0 62%, #ffddb8 100%);
-      border: 1px solid #f4cfa9;
+      background: linear-gradient(140deg, #115e2e 0%, #15803d 58%, #169c49 100%);
+      border: 1px solid #0f5228;
       border-radius: var(--radius-xl);
-      padding: 26px 22px;
+      padding: 28px 22px;
       margin-bottom: 20px;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 14px 32px -12px rgba(17, 94, 46, 0.35);
       overflow: hidden;
+      color: #ffffff;
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      width: 170px;
-      height: 170px;
+      width: 190px;
+      height: 190px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(243, 156, 43, 0.25) 0%, transparent 70%);
-      top: -45px;
-      right: -40px;
+      background: radial-gradient(circle, rgba(167, 243, 208, 0.22) 0%, transparent 70%);
+      top: -50px;
+      right: -45px;
       pointer-events: none;
     }
 
@@ -86,9 +87,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--bg-surface);
-      color: var(--brand-deep);
-      border: 1px solid #f0cbb0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ecfdf5;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 0.73rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -102,21 +103,21 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--brand);
+      background: #86efac;
     }
 
     .hero h1 {
-      font-size: clamp(1.45rem, 4.5vw, 1.82rem);
+      font-size: clamp(1.5rem, 4.5vw, 1.86rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.2;
-      color: var(--ink-main);
+      color: #ffffff;
       margin-bottom: 8px;
     }
 
     .hero p {
       font-size: 0.94rem;
-      color: var(--ink-soft);
+      color: #dcfce7;
       max-width: 50ch;
     }
 
@@ -142,7 +143,7 @@
       display: inline-block;
       background: var(--bg-soft);
       color: var(--brand-deep);
-      border: 1px solid #f3d2b3;
+      border: 1px solid #bfe0cc;
       font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 11px;
@@ -445,7 +446,7 @@
     /* Result Panel */
     .result-panel {
       background: var(--bg-warm);
-      border: 1px solid #f2d5b8;
+      border: 1px solid #c3e2cf;
       border-radius: var(--radius-lg);
       padding: 18px 16px;
       margin-top: 8px;
@@ -494,7 +495,7 @@
 
     .data-row {
       background: var(--bg-surface);
-      border: 1px solid #ecd9c6;
+      border: 1px solid #cfe3d7;
       border-left: 4px solid var(--brand);
       border-radius: var(--radius-md);
       padding: 12px 14px;
@@ -506,7 +507,7 @@
 
     .data-row.highlight {
       border-left-color: var(--sun);
-      background: #fffdf9;
+      background: #f7fcf9;
     }
 
     .row-title {
@@ -665,6 +666,62 @@
       min-height: 20px;
     }
 
+    /* Link Box */
+    .link-card {
+      background: var(--bg-warm);
+      border: 1.5px solid #b8dec6;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 500px) {
+      .link-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .link-info strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    .link-info span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-1px);
+    }
+
     /* Footer */
     footer {
       margin-top: 28px;
@@ -782,6 +839,17 @@
         <button class="btn-ghost" onclick="resetCurrentMode()">Hapus & Ulangi</button>
       </div>
       <div class="toast" id="toastMsg" aria-live="polite"></div>
+    </section>
+
+    <!-- Tautan Produk & Alat Lainnya -->
+    <section class="link-card" aria-label="Tautan alat bantu lainnya">
+      <div class="link-info">
+        <strong>Butuh Pegangan & Alat Bantu Lainnya?</strong>
+        <span>Cek halaman resmi Dongkrak Digital untuk lihat alat bantu kerja & produk lainnya.</span>
+      </div>
+      <a class="btn-link" href="http://lynk.id/dongkrakdigital/g9qr789y35q9" target="_blank" rel="noopener noreferrer">
+        Buka Tautan &rarr;
+      </a>
     </section>
 
     <footer>
