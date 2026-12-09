@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATUR DUIT HARIAN — Bagi Duit, Hitung Cicilan, & Nabung Pelan-Pelan</title>
+  <title>ATUR DUIT HARIAN — Bagi Duit, Batas Harian Sampai Gajian, & Hitung Cicilan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -250,6 +250,13 @@
       }
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .field label {
       display: block;
       font-size: 0.86rem;
@@ -281,8 +288,18 @@
       pointer-events: none;
     }
 
+    .suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
     input[type="number"],
     input[type="text"],
+    input[type="date"],
     textarea {
       width: 100%;
       font-family: inherit;
@@ -299,7 +316,13 @@
       font-weight: 700;
     }
 
-    input[type="text"] {
+    input[type="number"].no-prefix {
+      padding: 10px 28px 10px 10px;
+      font-size: 0.92rem;
+    }
+
+    input[type="text"],
+    input[type="date"] {
       padding: 11px 13px;
       font-size: 0.92rem;
       font-weight: 600;
@@ -307,6 +330,7 @@
 
     input[type="number"]:focus,
     input[type="text"]:focus,
+    input[type="date"]:focus,
     textarea:focus {
       outline: none;
       background: var(--bg-surface);
@@ -314,7 +338,7 @@
       box-shadow: 0 0 0 4px var(--brand-glow);
     }
 
-    /* Quick Preset Pills */
+    /* Quick Preset Pills & Condition Selector */
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -326,9 +350,9 @@
       background: var(--bg-canvas);
       border: 1px solid var(--line-strong);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-family: inherit;
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink-soft);
       cursor: pointer;
@@ -341,7 +365,13 @@
       background: var(--bg-warm);
     }
 
-    /* Dynamic Item List */
+    .preset-chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* Sub-box */
     .sub-box {
       background: var(--bg-canvas);
       border: 1px solid var(--line);
@@ -354,7 +384,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink-main);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .sub-box-desc {
@@ -487,6 +517,39 @@
       padding: 6px 0;
     }
 
+    /* Hero Daily Allowance Banner inside Result */
+    .daily-hero-box {
+      background: linear-gradient(135deg, #115e2e 0%, #15803d 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px -6px rgba(17, 94, 46, 0.35);
+    }
+
+    .daily-hero-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #bbf7d0;
+      margin-bottom: 4px;
+    }
+
+    .daily-hero-amount {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .daily-hero-sub {
+      font-size: 0.85rem;
+      color: #ecfdf5;
+      line-height: 1.45;
+    }
+
     .rows {
       display: grid;
       gap: 9px;
@@ -532,7 +595,7 @@
     .gentle-box {
       font-size: 0.87rem;
       color: var(--ink-soft);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border-radius: var(--radius-md);
       padding: 11px 13px;
       margin-top: 10px;
@@ -658,6 +721,65 @@
       color: var(--brand-deep);
     }
 
+    /* Backup Card */
+    .backup-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .backup-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .backup-card p {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .backup-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-backup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-warm);
+      color: var(--brand-deep);
+      border: 1.5px solid #b8dec6;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-backup:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
     .toast {
       font-size: 0.82rem;
       font-weight: 600;
@@ -752,7 +874,7 @@
     <header class="hero">
       <div class="eyebrow"><span class="dot"></span>Alat Bantu Tiap Hari</div>
       <h1>ATUR DUIT HARIAN</h1>
-      <p>Biar gampang bagi duit, ngitung cicilan, sama nabung pelan-pelan. Nggak pakai bahasa rumit—yang penting jelas dan nggak bikin pusing.</p>
+      <p>Tahu batas belanja harian sampai gajian berikutnya, bagi duit sesuai kondisi nyata, dan hitung cicilan tanpa pusing.</p>
     </header>
 
     <!-- Langkah 1: Pilih Kondisi -->
@@ -765,26 +887,34 @@
       <p class="helper">Pilih satu aja dulu supaya nggak numpuk di kepala.</p>
 
       <div class="mode-list" role="group" aria-label="Pilih bagian yang ingin diatur">
-        <button class="mode-btn active" data-mode="budget" onclick="setMode('budget')">
+        <button class="mode-btn active" data-mode="sampaiGajian" onclick="setMode('sampaiGajian')">
           <span class="mode-badge">1</span>
           <span class="mode-text">
-            <strong>Duit baru masuk, tapi cepet banget abis</strong>
-            <span>Bagi duit buat makan, tagihan wajib, jajan, dan simpanan biar nggak keburu abis.</span>
+            <strong>Pegangan harian sampai tanggal gajian</strong>
+            <span>Hitung sisa duit dibagi sisa hari menuju gajian, biar tahu batas aman belanja hari ini.</span>
+          </span>
+        </button>
+
+        <button class="mode-btn" data-mode="budget" onclick="setMode('budget')">
+          <span class="mode-badge">2</span>
+          <span class="mode-text">
+            <strong>Bagi duit sesuai kondisi (ketat, seimbang, atau nabung)</strong>
+            <span>Atur pembagian makan, jajan, dan tabungan sesuai keadaanmu—persentasenya bisa diubah sendiri.</span>
           </span>
         </button>
 
         <button class="mode-btn" data-mode="cicilan" onclick="setMode('cicilan')">
-          <span class="mode-badge">2</span>
+          <span class="mode-badge">3</span>
           <span class="mode-text">
-            <strong>Cicilan banyak dan bikin kepala penuh</strong>
-            <span>Tulis semua cicilan satu per satu biar kelihatan totalnya dan sisa duit buat hidup.</span>
+            <strong>Hitung total cicilan & sisa duit hidup</strong>
+            <span>Tulis daftar cicilan satu per satu biar kelihatan total bayaran per bulan dan sisa duit harian.</span>
           </span>
         </button>
 
         <button class="mode-btn" data-mode="nabung" onclick="setMode('nabung')">
-          <span class="mode-badge">3</span>
+          <span class="mode-badge">4</span>
           <span class="mode-text">
-            <strong>Susah nabung dan sering gagal di tengah jalan</strong>
+            <strong>Nabung pelan-pelan tiap minggu</strong>
             <span>Hitung nabung angka kecil tiap minggu yang gampang diulang terus.</span>
           </span>
         </button>
@@ -797,14 +927,14 @@
         <span class="badge">Langkah 2 dari 3</span>
         <span class="mini-note num" id="progressLabel">0/3 langkah beres</span>
       </div>
-      <h2 id="calcTitle">Bagi duit biar nggak keburu abis</h2>
-      <p class="helper" id="calcHelper">Tulis angka kira-kira aja. Nggak harus pas sampai receh.</p>
+      <h2 id="calcTitle">Simulasi Pegangan Sampai Gajian</h2>
+      <p class="helper" id="calcHelper">Masukkan sisa duit sekarang dan hari menuju gajian berikutnya.</p>
 
       <div id="inputArea"></div>
 
       <div class="result-panel">
         <div class="result-head">
-          <h3 id="resultHeading">Hasil Pembagian Duit</h3>
+          <h3 id="resultHeading">Batas Pengeluaran Harian</h3>
           <span class="status-pill num" id="statusPill">Isi angka dulu</span>
         </div>
         <div id="resultBody"></div>
@@ -841,6 +971,18 @@
       <div class="toast" id="toastMsg" aria-live="polite"></div>
     </section>
 
+    <!-- Cadangkan & Pulihkan Data -->
+    <section class="backup-card" aria-label="Cadangkan dan pulihkan data">
+      <h3>Simpan Cadangan Data (Backup & Pulihkan)</h3>
+      <p>Catatan otomatis tersimpan di browser HP ini. Kalau mau pindah HP atau jaga-jaga biar data nggak hilang saat hapus riwayat browser, simpan file cadangannya.</p>
+      <div class="backup-actions">
+        <button type="button" class="btn-backup" onclick="exportBackup()">&#8595; Backup Data (Simpan File)</button>
+        <button type="button" class="btn-backup" onclick="triggerImport()">&#8593; Pulihkan Data (Buka File)</button>
+      </div>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+      <div class="toast" id="backupToast" aria-live="polite"></div>
+    </section>
+
     <!-- Tautan Produk & Alat Lainnya -->
     <section class="link-card" aria-label="Tautan alat bantu lainnya">
       <div class="link-info">
@@ -859,24 +1001,123 @@
   </div>
 
   <script>
+    const BUDGET_PRESETS = {
+      ketat: { label: "Sangat Ketat", makan: 80, jajan: 15, tabungan: 5 },
+      seimbang: { label: "Seimbang", makan: 65, jajan: 25, tabungan: 10 },
+      nabung: { label: "Ada Ruang Menabung", makan: 55, jajan: 25, tabungan: 20 }
+    };
+
     const modes = {
-      budget: {
-        title: "Bagi duit biar nggak keburu abis",
-        helper: "Tulis duit yang ada dan tagihan wajibnya, nanti langsung dibagi otomatis.",
-        heading: "Hasil Pembagian Duit",
-        gentle: "Jangan dilarang jajan sama sekali. Kasih jatah jajan yang jelas supaya nggak kepengen jajan diam-diam di tengah bulan.",
+      sampaiGajian: {
+        title: "Simulasi Pegangan Sampai Gajian",
+        helper: "Masukkan sisa duit yang ada dan berapa hari lagi menuju gajian berikutnya.",
+        heading: "Batas Pengeluaran Harian",
+        gentle: "Kalau hari ini belanjamu di bawah batas harian, sisa hari berikutnya otomatis jadi lebih longgar.",
         checklist: [
-          "Pisahkan dulu duit buat makan dan tagihan wajib biar kebutuhan pokok aman.",
-          "Sisihkan jatah jajan secukupnya biar tetap senang tanpa kebablasan.",
-          "Malam nanti cek 1 belanjaan kecil hari ini yang sebenarnya bisa ditunda."
+          "Cek saldo atau duit tunai yang benar-benar siap dipakai sampai gajian.",
+          "Patok batas belanja hari ini sebelum keluar rumah atau buka aplikasi belanja.",
+          "Kalau hari ini belanja lebih hemat, simpan selisihnya buat hari esok."
         ],
         renderInputs(state) {
           return `
             <div class="preset-row">
-              <button type="button" class="preset-chip" onclick="applyPreset('budget', 2500000, 750000)">Contoh: Duit 2,5 jt</button>
-              <button type="button" class="preset-chip" onclick="applyPreset('budget', 4000000, 1200000)">Contoh: Duit 4 jt</button>
-              <button type="button" class="preset-chip" onclick="applyPreset('budget', 6000000, 1800000)">Contoh: Duit 6 jt</button>
+              <button type="button" class="preset-chip" onclick="applyGajianPreset(900000, 15)">Contoh: Sisa 900 rb (15 hari)</button>
+              <button type="button" class="preset-chip" onclick="applyGajianPreset(1500000, 20)">Contoh: Sisa 1,5 jt (20 hari)</button>
+              <button type="button" class="preset-chip" onclick="applyGajianPreset(500000, 10)">Contoh: Sisa 500 rb (10 hari)</button>
             </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="inSisaUang">Uang tersisa sekarang</label>
+                <span class="field-sub">Duit pegangan setelah bayar tagihan wajib</span>
+                <div class="input-wrap">
+                  <span class="prefix">Rp</span>
+                  <input type="number" id="inSisaUang" class="num" min="0" step="1000" placeholder="900000" value="${state.sisaUang || ""}" oninput="updateCalc()" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="inHariGajian">Hari menuju gajian</label>
+                <span class="field-sub">Berapa hari lagi sampai terima gaji?</span>
+                <div class="input-wrap">
+                  <span class="prefix">#</span>
+                  <input type="number" id="inHariGajian" class="num" min="1" max="365" step="1" placeholder="15" value="${state.hariGajian || ""}" oninput="updateCalc()" />
+                </div>
+              </div>
+            </div>
+            <div class="sub-box" style="margin-bottom:0;">
+              <div class="sub-box-title">Atau hitung otomatis dari tanggal gajian</div>
+              <div class="sub-box-desc">Pilih tanggal gajian berikutnya kalau malas ngitung jumlah harinya manual.</div>
+              <input type="date" id="inTglGajian" value="${state.tglGajian || ""}" onchange="calcDaysFromDate()" />
+            </div>
+          `;
+        },
+        compute(state) {
+          const sisa = Math.max(0, Number(state.sisaUang) || 0);
+          const hari = Math.max(0, Math.floor(Number(state.hariGajian) || 0));
+
+          if (sisa <= 0 || hari <= 0) {
+            return {
+              pillText: "Isi sisa uang & hari",
+              warn: false,
+              empty: "Isi dulu uang tersisa sekarang dan jumlah hari menuju gajian (atau klik tombol contoh di atas) untuk tahu batas belanja harianmu."
+            };
+          }
+
+          const harian = sisa / hari;
+          const mingguan = harian * Math.min(7, hari);
+          const ketat = harian < 35000;
+
+          return {
+            pillText: hari + " hari menuju gajian",
+            warn: ketat,
+            heroBox: {
+              label: "Pegangan Hari Ini (Batas Pengeluaran Harian)",
+              amount: fmt(harian) + " / hari",
+              sub: `Usahakan pengeluaran hari ini tidak lebih dari ${fmt(harian)} agar uang ${fmt(sisa)} cukup untuk ${hari} hari sampai gajian berikutnya.`
+            },
+            rows: [
+              {
+                label: "Uang tersisa saat ini",
+                desc: "Dibagi rata untuk " + hari + " hari ke depan",
+                val: fmt(sisa),
+                hi: false
+              },
+              {
+                label: "Jatah aman per minggu (7 hari)",
+                desc: "Patokan kalau belanja kebutuhan mingguan",
+                val: fmt(mingguan),
+                hi: true
+              },
+              {
+                label: "Jika hemat 20% per hari",
+                desc: "Batas harian " + fmt(harian * 0.8) + " → sisa cadangan di akhir periode",
+                val: fmt(sisa * 0.2),
+                hi: false
+              }
+            ],
+            extraNote: ketat
+              ? "Jatah harianmu di bawah Rp35.000. Utamakan makan di rumah/bekal dan tunda semua belanja yang tidak mendesak sampai tanggal gajian."
+              : ""
+          };
+        }
+      },
+
+      budget: {
+        title: "Bagi duit sesuai kondisi keuanganmu",
+        helper: "Pilih kondisi yang paling cocok (Sangat Ketat, Seimbang, atau Ada Ruang Menabung), atau ubah angkanya sendiri.",
+        heading: "Hasil Pembagian Duit",
+        gentle: "Persentase ini bukan aturan kaku—sesuaikan saja dengan tanggungan makan dan kebutuhan keluargamu saat ini.",
+        checklist: [
+          "Pisahkan dulu duit buat tagihan wajib biar kewajiban utama aman.",
+          "Sesuaikan jatah makan dan jajan dengan kondisi nyata bulan ini.",
+          "Malam nanti cek 1 belanjaan kecil hari ini yang sebenarnya bisa ditunda."
+        ],
+        renderInputs(state) {
+          const activeCond = state.cond || "seimbang";
+          const pMakan = state.pMakan !== undefined ? state.pMakan : 65;
+          const pJajan = state.pJajan !== undefined ? state.pJajan : 25;
+          const pTabungan = state.pTabungan !== undefined ? state.pTabungan : 10;
+
+          return `
             <div class="grid-2">
               <div class="field">
                 <label for="inMain">Duit yang ada sekarang</label>
@@ -888,10 +1129,43 @@
               </div>
               <div class="field">
                 <label for="inFixed">Tagihan wajib yang pasti keluar</label>
-                <span class="field-sub">Kos, listrik, air, kuota internet</span>
+                <span class="field-sub">Kos, listrik, air, cicilan wajib</span>
                 <div class="input-wrap">
                   <span class="prefix">Rp</span>
-                  <input type="number" id="inFixed" class="num" min="0" step="1000" placeholder="800000" value="${state.fixed || ""}" oninput="updateCalc()" />
+                  <input type="number" id="inFixed" class="num" min="0" step="1000" placeholder="1500000" value="${state.fixed || ""}" oninput="updateCalc()" />
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <div class="sub-box-title">Pilih Kondisi Pembagian Sisa Uang</div>
+              <div class="sub-box-desc">Pilih rekomendasi kondisi, atau ketik persentasenya sendiri di bawah.</div>
+              <div class="preset-row" style="margin-bottom:8px;">
+                <button type="button" class="preset-chip ${activeCond === "ketat" ? "active" : ""}" onclick="selectBudgetCond('ketat')">Sangat Ketat (80/15/5)</button>
+                <button type="button" class="preset-chip ${activeCond === "seimbang" ? "active" : ""}" onclick="selectBudgetCond('seimbang')">Seimbang (65/25/10)</button>
+                <button type="button" class="preset-chip ${activeCond === "nabung" ? "active" : ""}" onclick="selectBudgetCond('nabung')">Ada Ruang Menabung (55/25/20)</button>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="inPMakan" style="font-size:0.78rem;">Makan & Harian</label>
+                  <div class="input-wrap">
+                    <input type="number" id="inPMakan" class="num no-prefix" min="0" max="100" value="${pMakan}" oninput="updateCustomPct()" />
+                    <span class="suffix">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="inPJajan" style="font-size:0.78rem;">Jajan & Darurat</label>
+                  <div class="input-wrap">
+                    <input type="number" id="inPJajan" class="num no-prefix" min="0" max="100" value="${pJajan}" oninput="updateCustomPct()" />
+                    <span class="suffix">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="inPTabungan" style="font-size:0.78rem;">Tabungan</label>
+                  <div class="input-wrap">
+                    <input type="number" id="inPTabungan" class="num no-prefix" min="0" max="100" value="${pTabungan}" oninput="updateCustomPct()" />
+                    <span class="suffix">%</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -900,47 +1174,55 @@
         compute(state) {
           const main = Math.max(0, Number(state.main) || 0);
           const fixed = Math.max(0, Number(state.fixed) || 0);
+          const pMakan = Math.max(0, Number(state.pMakan) || 0);
+          const pJajan = Math.max(0, Number(state.pJajan) || 0);
+          const pTabungan = Math.max(0, Number(state.pTabungan) || 0);
+          const totalPct = pMakan + pJajan + pTabungan;
+
           if (main <= 0) {
             return {
               pillText: "Isi angka dulu",
               warn: false,
-              empty: "Isi dulu duit yang ada sekarang di kotak atas (atau klik tombol contoh). Nanti langsung muncul pembagiannya."
+              empty: "Isi dulu duit yang ada sekarang dan tagihan wajibnya di atas. Nanti langsung muncul pembagian sesuai kondisi pilihanmu."
             };
           }
+
           const free = Math.max(0, main - fixed);
           const overFixed = fixed > main;
+          const pctWarn = totalPct !== 100;
+
           return {
-            pillText: overFixed ? "Tagihan lebih besar" : "Sisa duit: " + fmt(free),
-            warn: overFixed,
+            pillText: pctWarn ? `Total persen: ${totalPct}% (sebaiknya 100%)` : (overFixed ? "Tagihan lebih besar" : "Sisa duit: " + fmt(free)),
+            warn: overFixed || pctWarn,
             rows: [
               {
                 label: "Tagihan wajib yang diamankan",
-                desc: "Duit ini langsung disisihkan biar tagihan aman",
+                desc: "Langsung disisihkan di awal biar aman",
                 val: fmt(fixed),
                 hi: false
               },
               {
-                label: "Buat makan & kebutuhan harian (60% sisa)",
-                desc: "Kira-kira " + fmt((free * 0.6) / 30) + " per hari (untuk 30 hari)",
-                val: fmt(free * 0.6),
+                label: `Makan & kebutuhan harian (${pMakan}% sisa)`,
+                desc: "Kira-kira " + fmt((free * (pMakan / 100)) / 30) + " per hari (30 hari)",
+                val: fmt(free * (pMakan / 100)),
                 hi: true
               },
               {
-                label: "Buat jajan & keperluan mendadak (25% sisa)",
-                desc: "Biar tetap bisa jajan sesuai batas",
-                val: fmt(free * 0.25),
+                label: `Jajan & keperluan mendadak (${pJajan}% sisa)`,
+                desc: "Biar tetap punya ruang untuk keperluan tak terduga",
+                val: fmt(free * (pJajan / 100)),
                 hi: false
               },
               {
-                label: "Buat tabungan jaga-jaga (15% sisa)",
-                desc: "Walau sedikit, tetap disimpan",
-                val: fmt(free * 0.15),
+                label: `Tabungan (${pTabungan}% sisa)`,
+                desc: pTabungan <= 5 ? "Kondisi ketat: tetap sisihkan sedikit demi sedikit" : "Simpanan sesuai kemampuan bulan ini",
+                val: fmt(free * (pTabungan / 100)),
                 hi: false
               }
             ],
             extraNote: overFixed
               ? "Catatan: tagihan wajibnya lebih besar dari duit yang ada. Coba cek tagihan mana yang bisa dicicil atau diundur dulu."
-              : ""
+              : (pctWarn ? `Catatan: total persentase saat ini ${totalPct}%. Sesuaikan ketiga angka persen agar jumlahnya pas 100%.` : "")
           };
         }
       },
@@ -1070,9 +1352,9 @@
         renderInputs(state) {
           return `
             <div class="preset-row">
-              <button type="button" class="preset-chip" onclick="applyPreset('nabung', 25000, 300000)">25 rb / minggu</button>
-              <button type="button" class="preset-chip" onclick="applyPreset('nabung', 50000, 600000)">50 rb / minggu</button>
-              <button type="button" class="preset-chip" onclick="applyPreset('nabung', 100000, 1200000)">100 rb / minggu</button>
+              <button type="button" class="preset-chip" onclick="applyNabungPreset(25000, 300000)">25 rb / minggu</button>
+              <button type="button" class="preset-chip" onclick="applyNabungPreset(50000, 600000)">50 rb / minggu</button>
+              <button type="button" class="preset-chip" onclick="applyNabungPreset(100000, 1200000)">100 rb / minggu</button>
             </div>
             <div class="grid-2">
               <div class="field">
@@ -1146,13 +1428,14 @@
       }
     };
 
-    const STORAGE_KEY = "atur_duit_harian_2026_v3";
+    const STORAGE_KEY = "atur_duit_harian_2026_v4";
 
     function defaultState() {
       return {
-        activeMode: "budget",
+        activeMode: "sampaiGajian",
         perMode: {
-          budget: { main: "", fixed: "", checks: [false, false, false], note: "" },
+          sampaiGajian: { sisaUang: "", hariGajian: "", tglGajian: "", checks: [false, false, false], note: "" },
+          budget: { main: "", fixed: "", cond: "seimbang", pMakan: 65, pJajan: 25, pTabungan: 10, checks: [false, false, false], note: "" },
           cicilan: { main: "", items: [], checks: [false, false, false], note: "" },
           nabung: { saveWeek: "", goal: "", checks: [false, false, false], note: "" }
         }
@@ -1165,8 +1448,8 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const base = defaultState();
-        base.activeMode = modes[parsed.activeMode] ? parsed.activeMode : "budget";
-        ["budget", "cicilan", "nabung"].forEach((m) => {
+        base.activeMode = modes[parsed.activeMode] ? parsed.activeMode : "sampaiGajian";
+        ["sampaiGajian", "budget", "cicilan", "nabung"].forEach((m) => {
           if (parsed.perMode && parsed.perMode[m]) {
             base.perMode[m] = {
               ...base.perMode[m],
@@ -1217,15 +1500,68 @@
       renderAll();
     }
 
-    function applyPreset(modeKey, val1, val2) {
-      const d = appState.perMode[modeKey];
-      if (modeKey === "budget") {
-        d.main = val1;
-        d.fixed = val2;
-      } else if (modeKey === "nabung") {
-        d.saveWeek = val1;
-        d.goal = val2;
+    function applyGajianPreset(sisa, hari) {
+      const d = appState.perMode.sampaiGajian;
+      d.sisaUang = sisa;
+      d.hariGajian = hari;
+      d.tglGajian = "";
+      saveState();
+      renderAll();
+    }
+
+    function calcDaysFromDate() {
+      const dateEl = document.getElementById("inTglGajian");
+      if (!dateEl || !dateEl.value) return;
+      const d = appState.perMode.sampaiGajian;
+      d.tglGajian = dateEl.value;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const parts = dateEl.value.split("-");
+      const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays <= 0) {
+        showToast("Pilih tanggal gajian yang akan datang ya.");
+        d.hariGajian = 1;
+      } else {
+        showToast("");
+        d.hariGajian = diffDays;
       }
+      saveState();
+      renderAll();
+    }
+
+    function selectBudgetCond(condKey) {
+      const preset = BUDGET_PRESETS[condKey];
+      if (!preset) return;
+      const d = appState.perMode.budget;
+      d.cond = condKey;
+      d.pMakan = preset.makan;
+      d.pJajan = preset.jajan;
+      d.pTabungan = preset.tabungan;
+      saveState();
+      renderAll();
+    }
+
+    function updateCustomPct() {
+      const d = appState.perMode.budget;
+      const mEl = document.getElementById("inPMakan");
+      const jEl = document.getElementById("inPJajan");
+      const tEl = document.getElementById("inPTabungan");
+      d.cond = "custom";
+      if (mEl) d.pMakan = mEl.value;
+      if (jEl) d.pJajan = jEl.value;
+      if (tEl) d.pTabungan = tEl.value;
+      document.querySelectorAll(".preset-chip").forEach((el) => el.classList.remove("active"));
+      saveState();
+      renderResultOnly();
+    }
+
+    function applyNabungPreset(val1, val2) {
+      const d = appState.perMode.nabung;
+      d.saveWeek = val1;
+      d.goal = val2;
       saveState();
       renderAll();
     }
@@ -1259,11 +1595,15 @@
 
     function updateCalc() {
       const d = currentData();
+      const sisaEl = document.getElementById("inSisaUang");
+      const hariEl = document.getElementById("inHariGajian");
       const mainEl = document.getElementById("inMain");
       const fixedEl = document.getElementById("inFixed");
       const saveWeekEl = document.getElementById("inSaveWeek");
       const goalEl = document.getElementById("inGoal");
 
+      if (sisaEl) d.sisaUang = sisaEl.value;
+      if (hariEl) d.hariGajian = hariEl.value;
       if (mainEl) d.main = mainEl.value;
       if (fixedEl) d.fixed = fixedEl.value;
       if (saveWeekEl) d.saveWeek = saveWeekEl.value;
@@ -1289,22 +1629,20 @@
 
     function resetCurrentMode() {
       const m = appState.activeMode;
-      appState.perMode[m] = {
-        main: "",
-        fixed: "",
-        items: [],
-        saveWeek: "",
-        goal: "",
-        checks: [false, false, false],
-        note: ""
-      };
+      const fresh = defaultState().perMode[m];
+      appState.perMode[m] = fresh;
       saveState();
-      showToast("Data sudah dihapus.");
+      showToast("Data di bagian ini sudah dihapus.");
       renderAll();
     }
 
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
+      if (el) el.textContent = msg;
+    }
+
+    function showBackupToast(msg) {
+      const el = document.getElementById("backupToast");
       if (el) el.textContent = msg;
     }
 
@@ -1322,6 +1660,16 @@
       if (out.empty) {
         body.innerHTML = `<p class="empty-msg">${out.empty}</p>`;
       } else {
+        const heroHtml = out.heroBox
+          ? `
+            <div class="daily-hero-box">
+              <div class="daily-hero-label">${out.heroBox.label}</div>
+              <div class="daily-hero-amount num">${out.heroBox.amount}</div>
+              <div class="daily-hero-sub">${out.heroBox.sub}</div>
+            </div>
+          `
+          : "";
+
         const rowsHtml = out.rows
           .map(
             (r) => `
@@ -1338,7 +1686,7 @@
         const extraHtml = out.extraNote
           ? `<p style="font-size:0.84rem; color:var(--ink-main); font-weight:500; margin-top:6px;">${out.extraNote}</p>`
           : "";
-        body.innerHTML = `<div class="rows">${rowsHtml}</div>${extraHtml}`;
+        body.innerHTML = `${heroHtml}<div class="rows">${rowsHtml}</div>${extraHtml}`;
       }
 
       document.getElementById("gentleNote").textContent = m.gentle;
@@ -1399,6 +1747,10 @@
         "Status: " + out.pillText
       ];
 
+      if (out.heroBox) {
+        lines.push(`${out.heroBox.label}: ${out.heroBox.amount}`);
+      }
+
       if (!out.empty && out.rows) {
         lines.push("--- Rincian ---");
         out.rows.forEach((r) => {
@@ -1424,7 +1776,8 @@
         lines.push(d.note.trim());
       }
 
-      const text = lines.join("\n");
+      const text = lines.join("
+");
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
@@ -1452,7 +1805,75 @@
       document.body.removeChild(ta);
     }
 
+    /* Backup & Restore JSON */
+    function exportBackup() {
+      try {
+        const payload = {
+          app: "ATUR DUIT HARIAN (@dongkrakdigital)",
+          exportedAt: new Date().toISOString(),
+          data: appState
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const todayStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `backup-atur-duit-harian-${todayStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBackupToast("File cadangan berhasil disimpan ke HP/laptop kamu.");
+      } catch (_) {
+        showBackupToast("Gagal membuat file cadangan. Coba ulangi lagi.");
+      }
+    }
+
+    function triggerImport() {
+      const inp = document.getElementById("importFileInput");
+      if (inp) {
+        inp.value = "";
+        inp.click();
+      }
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const imported = parsed && parsed.data ? parsed.data : parsed;
+          if (!imported || !imported.perMode) {
+            showBackupToast("File tidak cocok. Pastikan memilih file backup Atur Duit Harian.");
+            return;
+          }
+          const base = defaultState();
+          base.activeMode = modes[imported.activeMode] ? imported.activeMode : "sampaiGajian";
+          ["sampaiGajian", "budget", "cicilan", "nabung"].forEach((m) => {
+            if (imported.perMode[m]) {
+              base.perMode[m] = {
+                ...base.perMode[m],
+                ...imported.perMode[m],
+                checks: Array.isArray(imported.perMode[m].checks)
+                  ? [Boolean(imported.perMode[m].checks[0]), Boolean(imported.perMode[m].checks[1]), Boolean(imported.perMode[m].checks[2])]
+                  : [false, false, false]
+              };
+            }
+          });
+          appState = base;
+          saveState();
+          renderAll();
+          showBackupToast("Data berhasil dipulihkan dari file cadangan.");
+        } catch (_) {
+          showBackupToast("File rusak atau formatnya salah.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
     renderAll();
   </script>
 </body>
-</html>
+</html
